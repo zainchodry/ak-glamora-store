@@ -1,0 +1,6 @@
+from django.shortcuts import render
+from products.models import Product
+
+def home(request):
+    products = Product.objects.filter(available=True)[:8]
+    return render(request, 'home.html', {'products': products})
