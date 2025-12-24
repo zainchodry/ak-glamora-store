@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #fdf5f0;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+        background: linear-gradient(135deg, #f9d423, #ff4e50);
+        color: #fff;
+        padding: 60px 20px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .hero-section h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .hero-section p {
+        font-size: 1.25rem;
+        margin-bottom: 30px;
+    }
+
+    .hero-section .btn {
+        background: #333;
+        color: #fff;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .hero-section .btn:hover {
+        background: #555;
+        color: #fff;
+    }
+
+    /* FEATURED PRODUCTS */
+    h3 {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .card-img-top {
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+
+    .card-body h6 {
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .card-body p {
+        font-weight: 700;
+        color: #ff4e50;
+        margin-bottom: 15px;
+    }
+
+    .card-body .btn-outline-dark {
+        border-radius: 8px;
+        padding: 5px 15px;
+        font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 2rem;
+        }
+
+        .hero-section p {
+            font-size: 1rem;
+        }
+
+        .card-body p {
+            font-size: 0.95rem;
+        }
+    }
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+    <h1>Welcome to AK Glamora Store</h1>
+    <p>Premium fashion & lifestyle products</p>
+    <a href="{% url 'product_list' %}" class="btn btn-dark btn-lg">Shop Now</a>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<h3>Featured Products</h3>
+
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm">
+            {% if product.images.first %}
+                <img src="{{ product.images.first.image.url }}" class="card-img-top" style="height:200px; object-fit:cover;">
+            {% endif %}
+
+            <div class="card-body text-center">
+                <h6 class="card-title">{{ product.name }}</h6>
+                <p class="fw-bold">${{ product.price }}</p>
+                <a href="{% url 'product_detail' product.slug %}" class="btn btn-outline-dark btn-sm">
+                    View
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

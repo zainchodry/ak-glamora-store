@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f9d423, #ff4e50);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .success-container {
+        max-width: 500px;
+        margin: 100px auto;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .success-container h2 {
+        color: #28a745;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .success-container p {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 25px;
+    }
+
+    .continue-btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background: #ff4e50;
+        color: #ffffff;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .continue-btn:hover {
+        background: #e63e40;
+    }
+
+    .check-icon {
+        font-size: 50px;
+        color: #28a745;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="success-container">
+    <div class="check-icon">✔</div>
+    <h2>Order Placed Successfully 🎉</h2>
+    <p>Thank you for shopping at <strong>AK Glamora Store</strong>.</p>
+
+    <a href="{% url 'product_list' %}" class="continue-btn">
+        Continue Shopping
+    </a>
+</div>
+
+{% endblock %}

@@ -1,5 +1,6 @@
 from django import forms
-from . models import User, Profile
+from django.contrib.auth.models import User
+from .models import Profile
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 
 class RegisterForm(UserCreationForm):
@@ -13,24 +14,30 @@ class RegisterForm(UserCreationForm):
         fields = ['username', 'email', 'password1', 'password2']
 
 
+
 class LoginForm(AuthenticationForm):
-    username = forms.CharField(label='Email', widget=forms.EmailInput(attrs={'class':'form-control', 'placeholder':'Email'}))
-    password = forms.CharField(label='Password', widget=forms.PasswordInput(attrs={'class':'form-control', 'placeholder':'Password'}))
+    username = forms.CharField(
+        label='Email',
+        widget=forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'Email'})
+    )
+    password = forms.CharField(
+        label='Password',
+        widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Password'})
+    )
 
     def clean(self):
-        email = self.cleaned_data.get('email')
+        email = self.cleaned_data.get('username')
         password = self.cleaned_data.get('password')
 
         if email and password:
-            try:
-                user = User.objects.get(email=email)
-                self.cleaned_data['username'] = user.username
-            
-            except User.DoesNotExist:
+            users = User.objects.filter(email=email)
+            if not users.exists():
                 raise forms.ValidationError("Invalid email or password.")
-            
+            user = users.first()
+            self.cleaned_data['username'] = user.username
+
         return super().clean()
-    
+        
 class UserUpdateForm(forms.ModelForm):
     class Meta:
         model = User

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #fdf5f0;
+    }
+
+    .product-detail-container {
+        max-width: 1000px;
+        margin: 60px auto;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+
+    .product-detail-container h2 {
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .product-detail-container .lead {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #ff4e50;
+        margin-bottom: 20px;
+    }
+
+    .product-detail-container p {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 25px;
+    }
+
+    .product-detail-container .btn-dark {
+        padding: 12px 25px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .product-detail-container .btn-dark:hover {
+        background: #555;
+        color: #fff;
+    }
+
+    .product-images img {
+        border-radius: 10px;
+        object-fit: cover;
+        max-height: 400px;
+        width: 100%;
+        transition: transform 0.3s;
+        cursor: pointer;
+    }
+
+    .product-images img:hover {
+        transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .product-detail-container .lead {
+            font-size: 1.3rem;
+        }
+    }
+</style>
+
+<div class="product-detail-container">
+    <div class="row">
+        <div class="col-md-6 product-images mb-3">
+            {% for img in product.images.all %}
+                <img src="{{ img.image.url }}" class="img-fluid mb-2">
+            {% endfor %}
+        </div>
+
+        <div class="col-md-6">
+            <h2>{{ product.name }}</h2>
+            <p class="lead">${{ product.price }}</p>
+            <p>{{ product.description }}</p>
+
+            <a href="{% url 'cart_add' product.id %}" class="btn btn-dark">
+                Add to Cart
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

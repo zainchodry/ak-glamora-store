@@ -64,7 +64,7 @@ ROOT_URLCONF = 'ak_glamora_store.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -125,6 +125,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -135,6 +139,12 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'your-email@gmail.com'
-EMAIL_HOST_PASSWORD = 'app-password'
-DEFAULT_FROM_EMAIL = 'AK Glamora Store <your-email@gmail.com>'
+EMAIL_HOST_USER = 'razzaqzain546@gmail.com'
+EMAIL_HOST_PASSWORD = 'aucr rowb rbps vqyw'
+DEFAULT_FROM_EMAIL = 'AK Glamora Store <razzaqzain546@gmail.com>'
+
+
+EMAIL_VERIFICATION_ENABLED = True
+EMAIL_VERIFICATION_TIMEOUT = 60  # in minutes
+
+LOGIN_REDIRECT_URL = 'home'

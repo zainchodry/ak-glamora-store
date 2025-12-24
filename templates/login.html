@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f9d423, #ff4e50);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .login-container {
+        max-width: 420px;
+        margin: 70px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        margin-bottom: 6px;
+        display: block;
+        color: #555;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .form-group input:focus {
+        border-color: #ff4e50;
+        box-shadow: 0 0 5px rgba(255, 78, 80, 0.5);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #ff4e50;
+        border: none;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #e63e40;
+    }
+
+    .links {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .links a {
+        color: #ff4e50;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .links a:hover {
+        text-decoration: underline;
+    }
+
+    small.text-danger {
+        display: block;
+        margin-top: 5px;
+        text-align: left;
+    }
+</style>
+
+<div class="login-container">
+    <h2>Login - AK Glamora Store</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group mb-3">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <small class="text-danger">{{ field.errors|striptags }}</small>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Login</button>
+
+        <div class="links my-2">
+            <a href="{% url 'register' %}">New User? Create an Account</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

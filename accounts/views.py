@@ -14,8 +14,9 @@ def register(request):
             return redirect('login')
         else:
             messages.error(request, "Registration failed. Please correct the errors below.")
-            return redirect('register')
-    form = RegisterForm()
+    else:
+        form = RegisterForm()
+
     return render(request, "register.html", {'form': form})
 
 @login_required
